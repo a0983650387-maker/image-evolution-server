@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: image-evolution-server
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /health
+    envVars:
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: DB_PATH
+        value: /var/data/uploads.db
+      - key: MAX_UPLOAD_MB
+        value: "12"
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: API_KEY
+        sync: false
+    disk:
+      name: image-data
+      mountPath: /var/data
+      sizeGB: 1
